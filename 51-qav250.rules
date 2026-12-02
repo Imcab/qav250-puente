@@ -1,0 +1,6 @@
+# QAV250: permisos de USB sin sudo para el usuario que está en la compu.
+# Switch con la app QAV250 (libnx usbComms)
+SUBSYSTEM=="usb", ATTR{idVendor}=="057e", ATTR{idProduct}=="3000", TAG+="uaccess"
+# Pixhawk con PX4 (Holybro/Auterion 3185, PX4 antiguo 26ac): acceso al puerto y que ModemManager no la toque
+SUBSYSTEM=="tty", ATTRS{idVendor}=="3185", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="26ac", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"

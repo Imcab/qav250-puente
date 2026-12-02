@@ -1,0 +1,5 @@
+pymavlink>=2.4.40
+pyusb>=1.2
+rich>=13
+pyulog>=1.0
+numpy
