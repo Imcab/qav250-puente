@@ -24,7 +24,8 @@ else
   command -v sudo >/dev/null || error "falta sudo."
   SUDO="sudo"
   echo "Te voy a pedir tu contraseña para instalar paquetes y los permisos de USB."
-  sudo -v </dev/tty
+  # con "curl | bash" la entrada es el pipe; la contraseña se lee de la terminal
+  if (: </dev/tty) 2>/dev/null; then sudo -v </dev/tty; else sudo -v; fi
 fi
 
 paso "1/5  Paquetes del sistema"
